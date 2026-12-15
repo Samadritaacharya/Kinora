@@ -198,7 +198,13 @@ class Lab:
         if not isinstance(cameras.get('cameras'),list) or len(cameras['cameras'])!=count: raise ValueError('Cinematographer returned wrong number of cameras')
         shots=[]
         for i,(beat,cam) in enumerate(zip(story['beats'],cameras['cameras'])):
-            safe_cam={k:cam[k] for k in ('framing','move','lens','lighting','seconds')}; setup=dict(safe_cam,action=text(beat['action']),elements=ids,seed=42+i); compiled=self.shot(setup)
+            # Small local models sometimes ignore JSON-schema numeric bounds.
+            # Normalize only AI-generated duration; keep manual shot validation strict.
+            try: seconds=number(cam.get('seconds',4),2,5,'seconds')
+            except (TypeError,ValueError,OverflowError): seconds=4.0
+            safe_cam={k:cam[k] for k in ('framing','move','lens','lighting')}
+            safe_cam['seconds']=seconds
+            setup=dict(safe_cam,action=text(beat['action']),elements=ids,seed=42+i); compiled=self.shot(setup)
             shots.append(dict(name=text(beat['name'],80),narration=text(beat['narration'],500),setup=setup,compiled=compiled,approved=False))
         notify('03/03 · Continuity critic reviewing screenplay'); review=self.model_chat(model,'You are a critical continuity editor. Flag identity, location, temporal continuity, weak hooks and rights risks. Do not claim to have seen generated images.',{'story':story,'cameras':cameras,'elements':premise['elements']},schema({'verdict':{'type':'string','enum':['review','revise']},'notes':{'type':'array','items':string}}))
         if review.get('verdict') not in ('review','revise') or not isinstance(review.get('notes'),list): raise ValueError('Invalid critic response')

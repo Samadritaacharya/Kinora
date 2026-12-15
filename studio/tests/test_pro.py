@@ -34,6 +34,14 @@ class LabTests(unittest.TestCase):
   replies=[{'title':'A film','hook':'A hook','beats':[{'name':'one','action':'door opens','narration':'Look'},{'name':'two','action':'door closes','narration':'Done'}]}, {'cameras':[{'framing':'wide','move':'locked','lens':35,'lighting':'moonlight','seconds':3}]*2}, {'verdict':'review','notes':['Check continuity']}]
   with patch.object(self.lab,'model_chat',side_effect=replies) as m:
    r=self.lab.direct({'topic':'a door','count':2},lambda x:None);self.assertEqual(m.call_count,3);self.assertFalse(r['shots'][0]['approved']);self.assertTrue((self.lab.data/(r['id']+'.json')).exists())
+ def test_agent_invalid_duration_recovery(self):
+  beats=[{'name':'one','action':'door opens','narration':'Look'},{'name':'two','action':'door closes','narration':'Done'}]
+  cam={'framing':'wide','move':'locked','lens':35,'lighting':'moonlight'}
+  replies=[{'title':'A film','hook':'A hook','beats':beats},{'cameras':[dict(cam,seconds=24),dict(cam,seconds='invalid')]},{'verdict':'review','notes':[]}]
+  with patch.object(self.lab,'model_chat',side_effect=replies):
+   r=self.lab.direct({'topic':'a door','count':2},lambda x:None)
+  self.assertEqual([s['setup']['seconds'] for s in r['shots']],[4.0,4.0])
+  with self.assertRaises(ValueError): self.lab.shot({'action':'door','seconds':24})
  def test_missing_local_model(self):
   self.base.request=lambda *a,**k:{'models':[{'name':'test','size':1,'remote_host':'example'}]}
   self.assertRaises(ValueError,self.lab.model_chat,'test','role',{}, {})

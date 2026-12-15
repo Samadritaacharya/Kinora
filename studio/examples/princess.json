@@ -1,0 +1,89 @@
+{
+  "id": "demo-film",
+  "title": "The Lantern Gate \u00b7 Studio Demo",
+  "format": "vertical",
+  "quality": "draft",
+  "voice": "none",
+  "music": true,
+  "captions": true,
+  "scenes": [
+    {
+      "name": "Opening",
+      "seconds": 2,
+      "asset": "demo.png",
+      "engine": "motion",
+      "motion": "push",
+      "zoom": 1.0,
+      "x": 0.5,
+      "y": 0.5,
+      "prompt": "Abstract geometric lantern study; demo only",
+      "narration": "A quiet beginning.",
+      "seed": 42
+    },
+    {
+      "name": "The gate",
+      "seconds": 2,
+      "asset": "demo.png",
+      "engine": "motion",
+      "motion": "right",
+      "zoom": 2.1,
+      "x": 1,
+      "y": 0.2,
+      "prompt": "Abstract geometric lantern study; demo only",
+      "narration": "A door of light.",
+      "seed": 43
+    },
+    {
+      "name": "A closer look",
+      "seconds": 2,
+      "asset": "demo.png",
+      "engine": "motion",
+      "motion": "push",
+      "zoom": 2.5,
+      "x": 0.36,
+      "y": 0.95,
+      "prompt": "Abstract geometric lantern study; demo only",
+      "narration": "Look a little closer.",
+      "seed": 44
+    },
+    {
+      "name": "Light",
+      "seconds": 2,
+      "asset": "demo.png",
+      "engine": "motion",
+      "motion": "pull",
+      "zoom": 1.9,
+      "x": 1,
+      "y": 0.48,
+      "prompt": "Abstract geometric lantern study; demo only",
+      "narration": "The night grows warmer.",
+      "seed": 45
+    },
+    {
+      "name": "The choice",
+      "seconds": 2,
+      "asset": "demo.png",
+      "engine": "motion",
+      "motion": "push",
+      "zoom": 2.2,
+      "x": 0.08,
+      "y": 0.28,
+      "prompt": "Abstract geometric lantern study; demo only",
+      "narration": "A new path opens.",
+      "seed": 46
+    },
+    {
+      "name": "Finale",
+      "seconds": 2,
+      "asset": "demo.png",
+      "engine": "motion",
+      "motion": "pull",
+      "zoom": 1.0,
+      "x": 0.5,
+      "y": 0.5,
+      "prompt": "Abstract geometric lantern study; demo only",
+      "narration": "The story continues.",
+      "seed": 47
+    }
+  ]
+}

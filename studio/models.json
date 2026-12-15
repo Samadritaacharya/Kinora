@@ -1,0 +1,65 @@
+[
+  {
+    "id": "sdxl-still",
+    "name": "SDXL \u00b7 hero frame",
+    "kind": "image",
+    "workflow": "sdxl",
+    "output_node": "9",
+    "local_only": true,
+    "licence": "Review SDXL Open RAIL++ model licence",
+    "source": "https://huggingface.co/stabilityai/stable-diffusion-xl-base-1.0",
+    "note": "Starter graph; local SDXL checkpoint required."
+  },
+  {
+    "id": "wan-legacy",
+    "name": "Wan 2.1 1.3B \u00b7 text-to-video",
+    "kind": "video",
+    "workflow": "wan",
+    "output_node": "11",
+    "local_only": true,
+    "fixed_format": "vertical",
+    "max_seconds": 5,
+    "licence": "Review exact checkpoint licence",
+    "source": "https://github.com/Wan-Video/Wan2.1",
+    "note": "Starter graph from Atelier; preflight and actual inference required."
+  },
+  {
+    "id": "ltx-legacy",
+    "name": "LTX 2B \u00b7 image-to-video",
+    "kind": "video",
+    "workflow": "ltx",
+    "output_node": "13",
+    "local_only": true,
+    "fixed_format": "vertical",
+    "max_seconds": 5,
+    "licence": "Review exact LTX checkpoint licence",
+    "source": "https://github.com/Lightricks/LTX-Video",
+    "note": "Starter graph from Atelier; preflight and actual inference required."
+  },
+  {
+    "id": "wan22-t2v",
+    "name": "Wan 2.2 TI2V 5B \u00b7 text-to-video",
+    "kind": "video",
+    "workflow": "wan22-t2v",
+    "output_node": "11",
+    "local_only": true,
+    "max_seconds": 5,
+    "high_resolution": true,
+    "licence": "Apache-2.0 official weights; verify derivative terms",
+    "source": "https://github.com/Wan-Video/Wan2.2",
+    "note": "Native ComfyUI starter graph; compatible weights and actual inference required."
+  },
+  {
+    "id": "wan22-i2v",
+    "name": "Wan 2.2 TI2V 5B \u00b7 start-frame video",
+    "kind": "video",
+    "workflow": "wan22-i2v",
+    "output_node": "11",
+    "local_only": true,
+    "max_seconds": 5,
+    "high_resolution": true,
+    "licence": "Apache-2.0 official weights; verify derivative terms",
+    "source": "https://github.com/Wan-Video/Wan2.2",
+    "note": "Native ComfyUI starter graph; compatible weights and actual inference required."
+  }
+]

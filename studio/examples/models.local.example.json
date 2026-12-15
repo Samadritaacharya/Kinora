@@ -1,0 +1,24 @@
+[
+  {
+    "id": "ltx25-i2v",
+    "name": "LTX 2.5 \u2014 image-to-video",
+    "kind": "video",
+    "workflow": "ltx25-local",
+    "output_node": "REPLACE_WITH_SAVE_NODE_ID",
+    "local_only": true,
+    "max_seconds": 5,
+    "licence": "LTX-2.x Community License; review model-specific terms",
+    "source": "https://github.com/Lightricks/LTX-2",
+    "note": "Supply a validated exported API graph; native audio is not retained in the timeline in this version."
+  },
+  {
+    "id": "reference-image-edit",
+    "name": "Reference-guided character image",
+    "kind": "image",
+    "workflow": "reference-edit-local",
+    "output_node": "REPLACE_WITH_SAVE_NODE_ID",
+    "local_only": true,
+    "licence": "Depends on actual checkpoint and nodes",
+    "note": "Use a verified local image-edit workflow with IMAGE1/IMAGE2 as appropriate."
+  }
+]

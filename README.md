@@ -1,13 +1,40 @@
 # Kinora Studio
-Local-first, zero-paid-API creative video production.
+**Local-first creative video production with zero required paid API credits.**
 
-## Kinora Web
-A lightweight browser-only storyboard and motion-video editor is in `docs/index.html`. Open the file locally in Chromium/Firefox or serve it with `python -m http.server 8000 --directory docs`. It can turn your own still images into a captioned film with camera motion and optional audio. Export uses the browser's MediaRecorder codec support. No assets are sent to a server. It is not a neural video generator.
+## Studio editions
 
-## Kinora Studio Pro
-The full Python/FFmpeg/Ollama/ComfyUI studio is distributed as the separate Kinora Studio Pro v0.2/v0.3 source archive from this development session. The source archive is not yet committed here. Install Python 3.10+ and FFmpeg; extract the archive and run `python studio.py doctor` then `python studio.py serve`. Open http://127.0.0.1:8765/pro. Local AI requires separately installed models and a compatible computer.
+- **[Kinora Studio Pro v0.3](studio/README.md)** — complete local Python/FFmpeg production application: storyboard editor, local three-role AI director, character/prop library, camera prompt controls, ComfyUI model workflows, asset review, timeline, narration, captions, video export and quality checks. [Deployment guide](studio/DEPLOYMENT.md) · [Architecture](studio/ARCHITECTURE.md) · [Tests and limitations](studio/TESTING.md).
+- **[Kinora Web](docs/index.html)** — independent static browser-only motion editor for importing stills, camera animation, captions, optional audio and MP4/WebM export (depending on browser codecs). It is not a neural video generator.
 
-## Hosting
-GitHub Pages can serve the static browser editor using Settings > Pages > Deploy from a branch > main > /docs. The full local backend is deliberately not exposed to the internet; GitHub Pages cannot host a GPU model server or Python rendering worker.
+## Install locally (recommended for personal production)
 
-Do not upload personal reference media, outputs, credentials, or model weights. No paid API credits required; hardware, storage and electricity are not free. Verify model and asset licenses before commercial use.
+Install [Python 3.10+](https://www.python.org/downloads/), [FFmpeg](https://ffmpeg.org/download.html) and Git. In PowerShell or a terminal:
+
+```sh
+git clone https://github.com/Samadritaacharya/Kinora.git
+cd Kinora/studio
+python launch.py --check
+python launch.py
+```
+
+On Windows you can double-click `start-windows.bat`. On macOS/Linux use `sh start-unix.sh`. Keep the terminal open while you use the app.
+
+- Production lab: http://127.0.0.1:8765/pro
+- Timeline editor: http://127.0.0.1:8765/
+- Offline sample: `python studio.py render examples/princess.json`
+
+The offline motion renderer needs no GPU or API key. Real local AI uses [Ollama](https://ollama.com/download) and [ComfyUI](https://docs.comfy.org/installation), with separately installed models and compatible hardware. Read the model setup and licensing notes in [studio/README.md](studio/README.md). Local services must remain on loopback. Do not publicly expose the single-user Python server.
+
+## Browser demo deployment
+
+The repository includes an automated GitHub Pages workflow. The owner must enable Pages in [Settings > Pages](https://github.com/Samadritaacharya/Kinora/settings/pages), choose **GitHub Actions**, then run the **Kinora Web Pages** workflow in [Actions](https://github.com/Samadritaacharya/Kinora/actions). The intended URL is https://samadritaacharya.github.io/Kinora/ (not verified live). Alternatively, open `docs/index.html` locally or run `python -m http.server 8000 --directory docs`.
+
+Pages serves only the browser motion editor, not the Python/GPU backend. Use the local application for your commercial content-production workflow; Pages is a project demo, not a commercial SaaS host.
+
+## Validation and privacy
+
+19 local unit tests passed; the neutral 12-second H.264/AAC demo render and local HTTP launch passed. The first Pages workflow passed static JavaScript syntax validation but failed at Pages configuration because Pages was not enabled. Real GPU model inference, Windows/macOS compatibility and full browser rendering are not yet verified.
+
+Personal photos, generated media, runtime projects, model weights, caches and credentials must remain outside source control. The local AI and rendering application requires no paid inference service, but hardware, electricity and storage still matter. Review each model and asset license before commercial publication. This is not a validated equivalent to proprietary Higgsfield inference.
+
+The older Remotion documentary engine can be installed separately as described in the studio handbook. It is not included in this repository.

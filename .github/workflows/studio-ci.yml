@@ -1,0 +1,50 @@
+name: Kinora local studio CI
+on:
+  workflow_dispatch:
+  push:
+    branches: [main]
+    paths: ['studio/**', '.github/workflows/studio-ci.yml']
+  pull_request:
+    paths: ['studio/**', '.github/workflows/studio-ci.yml']
+permissions:
+  contents: read
+jobs:
+  test:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    defaults:
+      run:
+        working-directory: studio
+    steps:
+      - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
+        with:
+          persist-credentials: false
+      - name: Install offline video dependencies
+        run: sudo apt-get update -qq && sudo apt-get install -y --no-install-recommends ffmpeg espeak
+      - name: Python tests and compilation
+        run: |
+          python -m unittest discover -s tests -v
+          python -m compileall -q studio.py pro.py postprocess.py launch.py publish.py
+      - name: Browser scripts syntax
+        run: |
+          python - <<'PY'
+          from pathlib import Path
+          import subprocess
+          for p in (Path('web/index.html'), Path('web/pro.html')):
+              js = p.read_text().split('<script>')[1].split('</script>')[0]
+              tmp = Path('/tmp') / (p.stem + '-kinora.js')
+              tmp.write_text(js)
+              subprocess.run(['node', '--check', str(tmp)], check=True)
+          PY
+      - name: Render real offline demo and check MP4
+        run: |
+          python studio.py doctor
+          python studio.py render examples/princess.json
+          python - <<'PY'
+          import json
+          from pathlib import Path
+          q=json.loads(Path('output/demo-film/qc.json').read_text())
+          assert q['passed'] and q['audio'] and q['codec']=='h264'
+          assert (q['width'],q['height'])==(540,960)
+          print(q)
+          PY
